@@ -1,0 +1,26 @@
+{
+  "name": "moneywise",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MoneyWise — a browser-only pocket money and savings tracker for students in India.",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test src/utils/*.test.js",
+    "test:watch": "node --test --watch src/utils/*.test.js"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}
