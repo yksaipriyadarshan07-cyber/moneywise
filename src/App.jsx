@@ -313,6 +313,18 @@ export default function App() {
 
   return (
     <div className="app">
+      <nav className="side-nav" aria-label="Main sections">
+        <div className="brand side-nav__brand" aria-hidden="true">
+          <span className="brand__mark"><Icon name="rupee" size={20} strokeWidth={2.4} /></span>
+          <div className="brand__text"><strong>MoneyWise</strong><p>Pocket money, made clear.</p></div>
+        </div>
+        <ul className="side-nav__links">
+          {[['overview','wallet','Overview'],['add','plus','Add entry'],['goals','target','Goals'],['insights','sparkles','Insights'],['history','inbox','History']].map(([id,icon,label]) => (
+            <li key={id}><a href={`#${id}`}><Icon name={icon} size={19} /><span>{label}</span></a></li>
+          ))}
+        </ul>
+        <p className="side-nav__note"><Icon name="lock" size={14} /> Private by design. Your data never leaves this browser.</p>
+      </nav>
       <header className="app-header">
         <div className="app-header__inner">
           <div className="brand">
@@ -326,6 +338,7 @@ export default function App() {
           </div>
 
           <div className="header-actions" role="group" aria-label="App actions">
+            <a href="#add" className="btn btn--primary cta-add"><Icon name="plus" size={16} /> Add entry</a>
             <button
               type="button"
               className="btn btn--header btn--theme"
@@ -366,17 +379,17 @@ export default function App() {
           </div>
         )}
 
-        <Dashboard records={records} today={today} />
+        <div id="overview"><Dashboard records={records} today={today} /></div>
 
         <div className="layout">
           <div className="layout__side">
-            <GoalCard
+            <div id="goals"><GoalCard
               goal={goal}
               balance={totals.balance}
               today={today}
               onSaveGoal={handleSaveGoal}
               onRemoveGoal={handleRemoveGoalRequest}
-            />
+            /></div>
             <MilestoneBadges goal={goal} balance={totals.balance} today={today} />
             <MonthlyBudgetCard
               records={records}
@@ -386,27 +399,27 @@ export default function App() {
               onRemoveBudget={handleRemoveBudgetRequest}
             />
             <StreakCard records={records} today={today} />
-            <Alerts records={records} goal={goal} today={today} />
+            <div id="insights"><Alerts records={records} goal={goal} today={today} /></div>
             <CategoryChart records={records} />
           </div>
 
           <div className="layout__main">
-            <EntryForm
+            <div id="add"><EntryForm
               editingRecord={editingRecord}
               today={today}
               onSave={handleSaveEntry}
               onCancel={handleCancelEdit}
               resetSignal={formResetSignal}
-            />
+            /></div>
             <Coach records={records} goal={goal} today={today} />
             <WhatIf records={records} goal={goal} today={today} />
-            <HistorySection
+            <div id="history"><HistorySection
               key={historyKey}
               records={records}
               editingId={editingId}
               onEdit={handleEdit}
               onDelete={handleDeleteRequest}
-            />
+            /></div>
           </div>
         </div>
       </main>

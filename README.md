@@ -2,7 +2,7 @@
 
 MoneyWise is a simple, private, browser-only pocket money and savings tracker designed for students in India (₹). Log income and expenses, filter your history, set a savings goal, track smart alerts and budgets, and explore what-if savings scenarios — with zero backend, no accounts, no analytics, and no API keys.
 
-**Live demo:** LIVE_LINK_HERE
+**Live demo:** https://deploy-project-a4ef13.netlify.app
 
 ## Screenshots
 
@@ -12,14 +12,20 @@ MoneyWise is a simple, private, browser-only pocket money and savings tracker de
 
 ## Tools used
 
-> **AI disclosure:** AI tools were used to help build, review, and polish this app.
+> **AI disclosure:** AI tools (including OpenCode, Google Gemini, GitHub Copilot, Claude by Anthropic, and ChatGPT) were used to help build, plan, review, and polish this app.
 
-- **OpenCode** (AI coding assistant) — model: `MODEL_NAME_HERE`
+- **OpenCode** (AI coding assistant) — model: `Nemotron 3 Ultra`
+- **Google Gemini** (AI assistant)
+- **GitHub Copilot** (AI assistant, used for git and commit help)
+- **Claude by Anthropic** (AI assistant, used for planning, prompts, code review, the video script and the final UI redesign)
+- **ChatGPT by OpenAI** (AI assistant, used for an earlier UI draft)
+- **Playwright** (used only to capture the screenshots, not a project dependency)
 - **React** — UI library
 - **Vite** — dev server and production bundler
 - **Recharts** — spending-by-category donut chart
 - **Node's built-in test runner (`node:test`)** — zero-dependency unit tests
-- **Vercel** — static hosting
+- **Netlify** — static hosting
+- **Plus Jakarta Sans** and **Inter** — fonts (Google Fonts, with system-font fallbacks)
 
 ## Run it
 
@@ -147,4 +153,4 @@ npm test
 
 ## Privacy
 
-Everything stays on the device in `localStorage`. There are no network requests at runtime, no accounts, no API keys, and no tracking. All sample entries and names are fictional.
+Everything stays on the device in `localStorage`. There are no network requests at runtime, no accounts, no API keys, and no tracking. All data is fictional and no real personal details are used.
